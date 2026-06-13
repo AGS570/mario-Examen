@@ -147,10 +147,18 @@ public abstract class GameObject implements GameItem { // TODO
 	public  boolean receiveInteraction(Box obj) {
 		return false; 
 	}
+	public  boolean receiveInteraction(Grenade obj) {
+		this.dead();
+		return true; 
+	}
 
 	// Not mandatory but recommended
 	@Override
 	public String toString() {
 		return (this.pos.toString() + " " + this.name);} 
 	
+	public void reverseDirection() {
+	}
 }
+
+

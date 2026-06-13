@@ -20,7 +20,8 @@ public class GameObjectFactory {
 			new Goomba(),
 			new Land(),
 			new Mushroom(),
-			new Box()
+			new Box(),
+			new Grenade()
 	);
 	
 	//--------------------Revisar

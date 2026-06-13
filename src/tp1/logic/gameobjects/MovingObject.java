@@ -106,4 +106,9 @@ public abstract class MovingObject extends GameObject{
 	public String toString() {
 		return super.toString() + " " + this.direction.toString() ;
 	}
+	
+	@Override
+	public void reverseDirection() {
+		this.direction = this.direction.reverse();
+	}
 }

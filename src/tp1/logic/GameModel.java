@@ -15,4 +15,6 @@ public interface GameModel {
 	public void addObject(String[] objWords) throws OffBoardException, ObjectParseException; 
 	public void save(String fileName) throws GameModelException;
 	public void load(String fileName) throws GameLoadException; 
+	public void reverseDirections();
+	public void throwGrenade();
 }

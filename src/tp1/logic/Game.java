@@ -18,6 +18,7 @@ import tp1.logic.gameobjects.Mario;
 import tp1.logic.gameobjects.Mushroom;
 import tp1.view.Messages;
 import tp1.logic.gameobjects.Goomba;
+import tp1.logic.gameobjects.Grenade;
 import tp1.logic.gameobjects.Box;
 import tp1.logic.gameobjects.ExitDoor;
 import tp1.logic.gameobjects.GameItem;
@@ -407,5 +408,18 @@ public class Game implements GameModel, GameStatus, GameWorld{
 	public void openBox(Position pos) {	
 		this.gameObjects.add(new Mushroom(this, pos));
 	}
+	
+	@Override
+	public void reverseDirections() {
+		this.gameObjects.reverseDirections();
+	}
 
+	@Override 
+	public void throwGrenade(Position pos, Action dir) {
+		this.gameObjects.add(new Grenade(this,pos,dir));
+	}
+	@Override 
+	public void throwGrenade() {
+		this.mario.throwGrenade();
+	}
 }

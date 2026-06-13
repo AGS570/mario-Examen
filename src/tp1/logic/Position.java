@@ -117,4 +117,38 @@ public class Position {
 	public String toString() {
 		return "("+ this.row + "," + this.col + ")"; 
 	}
+	public Position getleftPosition() {
+		int row = this.row -1; 
+		int col = this.col+1; 
+		return new Position(row,col); 
+	}
+	
+	public Position getRightPosition() {
+		int row = this.row ; 
+		int col = this.col-1; 
+		return new Position(row,col); 
+	}
+	public Position getBelowRightPosition() {
+		int row = this.row + 1; 
+		int col = this.col +1; 
+		return new Position(row,col); 
+	}
+	
+	public Position getAboveRightPosition() {
+		int row = this.row - 1; 
+		int col = this.col+1; 
+		return new Position(row,col); 
+	}
+	
+	public Position getBelowLeftPosition() {
+		int row = this.row + 1; 
+		int col = this.col-1; 
+		return new Position(row,col); 
+	}
+	
+	public Position getAboveLeftPosition() {
+		int row = this.row - 1; 
+		int col = this.col-1; 
+		return new Position(row,col); 
+	}
 }

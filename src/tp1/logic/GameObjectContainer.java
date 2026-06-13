@@ -18,7 +18,7 @@ public class GameObjectContainer {
 			throw new IllegalArgumentException("El contenedor original no puede ser nulo");
 		}
 
-		// 1. Inicializamos nuestra propia lista vacía
+		// 1. Inicializamos nuestra propia lista vacï¿½a
 		this.gameObjects = new ArrayList<>();
 
 		// 2. Recorremos la lista original y clonamos cada objeto individualmente
@@ -104,4 +104,15 @@ public class GameObjectContainer {
 	    }
 	    return sb.toString();
 	}
+	
+	
+	public void reverseDirections() {
+		for(GameObject obj : gameObjects) {
+			obj.reverseDirection();
+		}
+	}
+	
+	
+	
+	
 	}

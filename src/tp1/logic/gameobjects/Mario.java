@@ -334,6 +334,14 @@ public class Mario extends MovingObject{
 		else state = "Small"; 
 	
 		return super.toString() + " " + state ;}
+	
 
+
+
+
+	public void throwGrenade() {
+		this.game.throwGrenade(this.pos,this.direction);
+	}
 	
 	}
+

@@ -70,5 +70,22 @@ public enum Action {
 			return "";
 		}
 	}
+	
+	public Action reverse()  {
+		switch(this) {
+		case RIGHT:
+			return Action.LEFT; 
+		case LEFT:
+			return Action.RIGHT;
+		case DOWN:
+			return  Action.DOWN; 
+		case UP:
+			return Action.UP;
+		case STOP:
+			return Action.STOP; 
+		default:
+		}
+		return null;
+	}
 }
 

@@ -18,7 +18,9 @@ public class CommandGenerator {
 			new AddObjectCommand(),
 			new ActionCommand(),
 			new SaveCommand(),
-			new LoadCommand()
+			new LoadCommand(),
+			new ReverseDirectionCommand(),
+			new GranadeCommand()
 			
 	);
 
