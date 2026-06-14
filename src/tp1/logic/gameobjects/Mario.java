@@ -192,6 +192,24 @@ public class Mario extends MovingObject{
 	}
 	
 	@Override
+	public  boolean receiveInteraction(Koopa obj) {
+		if(obj != null) {
+			if(!this.isFalling) {;
+				if(this.big) this.big = false;
+				else {
+					this.game.marioDied();
+				}
+				return true; 
+			}
+			
+			else {
+				return true; 
+			}
+		}
+		return false; 
+	}
+	
+	@Override
 	public  boolean receiveInteraction(Mushroom obj) {
 		big = true; 
 		return true;

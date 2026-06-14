@@ -14,3 +14,4 @@ public class CommandParseException extends CommandException {
         super(message, cause);
     }
 }
+

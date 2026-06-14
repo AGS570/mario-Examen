@@ -71,6 +71,8 @@ public abstract class MovingObject extends GameObject{
 	}
 	
 	public void Movement() {
+		if(!this.isFreezed) {
+			
 		if(this.game.isSolid(this.pos.getBelowPosition())) {
 			this.isFalling = false; 
 			Position newPos = this.pos.newRelativePosition(this.direction); 
@@ -91,6 +93,12 @@ public abstract class MovingObject extends GameObject{
 		}
 		this.game.doInteractionsFrom(this);
 			
+		}else {
+			if(this.frtime > 0) {
+				frtime --;
+				
+			}else this.isFreezed = false;
+		}
 	}
 	
 	

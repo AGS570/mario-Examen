@@ -20,8 +20,8 @@ public class CommandGenerator {
 			new SaveCommand(),
 			new LoadCommand(),
 			new ReverseDirectionCommand(),
-			new GranadeCommand()
-			
+			new GranadeCommand(),
+			new FreezeCommand()
 	);
 
 	public static Command parse(String[] commandWords) throws CommandParseException{		

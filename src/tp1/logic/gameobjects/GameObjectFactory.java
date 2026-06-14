@@ -21,7 +21,8 @@ public class GameObjectFactory {
 			new Land(),
 			new Mushroom(),
 			new Box(),
-			new Grenade()
+			new Grenade(),
+			new Koopa()
 	);
 	
 	//--------------------Revisar

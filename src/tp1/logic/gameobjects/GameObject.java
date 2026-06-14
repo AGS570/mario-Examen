@@ -19,6 +19,8 @@ public abstract class GameObject implements GameItem { // TODO
 	protected boolean isSolid; 
 	private final String name;
 	private final String shortcut;
+	protected boolean isFreezed;
+	protected int frtime;
 	
 	public GameObject(GameWorld game, Position pos, String name, String shortcut) {
 		this.isAlive = true;
@@ -26,6 +28,8 @@ public abstract class GameObject implements GameItem { // TODO
 		this.game = game;
 		this.name = name;
 		this.shortcut = shortcut; 
+		this.isFreezed = false;
+		frtime = 0;
 	}
 
 	protected GameObject(GameObject original, GameWorld game) {
@@ -35,6 +39,8 @@ public abstract class GameObject implements GameItem { // TODO
 		this.isSolid = original.isSolid;
 		this.name = original.name;
 		this.shortcut = original.shortcut;
+		this.isFreezed = false;
+		frtime=0;
 	}
 	
 	protected GameObject(GameWorld game, Position pos) {
@@ -43,6 +49,8 @@ public abstract class GameObject implements GameItem { // TODO
 		this.game = game;
 		this.name = null;
 		this.shortcut = null; 
+		this.isFreezed = true;
+		frtime=0;
 	}
 	
 	public GameObject(String name, String shortcut) {
@@ -151,6 +159,12 @@ public abstract class GameObject implements GameItem { // TODO
 		this.dead();
 		return true; 
 	}
+	
+	@Override
+	public boolean receiveInteraction(Koopa koopa) {
+		// TODO Auto-generated method stub
+		return false;
+	}
 
 	// Not mandatory but recommended
 	@Override
@@ -159,6 +173,12 @@ public abstract class GameObject implements GameItem { // TODO
 	
 	public void reverseDirection() {
 	}
+	
+	public void freeze() {
+		this.isFreezed = true;
+		this.frtime = 5;
+	}
+	
 }
 
 

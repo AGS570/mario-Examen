@@ -112,7 +112,11 @@ public class GameObjectContainer {
 		}
 	}
 	
-	
-	
+	 
+	public void freeze() {
+		for(GameObject obj : gameObjects) {
+			obj.freeze();
+		}
+	}
 	
 	}

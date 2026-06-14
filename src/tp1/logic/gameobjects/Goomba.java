@@ -51,6 +51,16 @@ public class Goomba extends MovingObject{
 			return false; 
 	}
 	
+	@Override
+	public  boolean receiveInteraction(Koopa obj) {
+			if (obj != null) {
+			this.game.addPoints(Game.GOOOMBA_POINTS);
+			this.dead();
+			return true; 
+			}
+			return false; 
+	}
+	
 	
 	public void update() {
 		if(this.isAlive()) this.Movement();

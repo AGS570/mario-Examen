@@ -271,6 +271,8 @@ public class Game implements GameModel, GameStatus, GameWorld{
 	}
 	
 	
+	
+	
 	public void setActions(ActionList action) {
 		mario.setActions(action);
 	}
@@ -409,9 +411,16 @@ public class Game implements GameModel, GameStatus, GameWorld{
 		this.gameObjects.add(new Mushroom(this, pos));
 	}
 	
+	
+	
 	@Override
 	public void reverseDirections() {
 		this.gameObjects.reverseDirections();
+	}
+	
+	@Override
+	public void freeze() {
+		this.gameObjects.freeze();
 	}
 
 	@Override 
