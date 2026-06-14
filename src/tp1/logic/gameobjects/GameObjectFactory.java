@@ -21,7 +21,9 @@ public class GameObjectFactory {
 			new Land(),
 			new Mushroom(),
 			new Box(),
-			new Grenade()
+			new Grenade(),
+			new CoinBlock(),
+			new Plant()
 	);
 	
 	//--------------------Revisar
@@ -43,11 +45,6 @@ public class GameObjectFactory {
 		 }
 		 
 		 throw new ObjectParseException(Messages.INVALID_GAME_OBJECT.formatted(objWords[1]));
-	        	
-	        
 			//throw new ObjectParseException(Messages.INVALID_GAME_OBJECT,ope);
-	 
-	
-	 
 }
 }

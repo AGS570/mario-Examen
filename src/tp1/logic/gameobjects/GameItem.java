@@ -17,4 +17,6 @@ public interface GameItem {
 	public  boolean receiveInteraction(Mushroom obj); 
 	public  boolean receiveInteraction(Box obj); 
 	public  boolean receiveInteraction(Grenade grenade);
+	public  boolean receiveInteraction(CoinBlock obj);
+	public 	boolean receiveInteraction(Plant obj);
 }

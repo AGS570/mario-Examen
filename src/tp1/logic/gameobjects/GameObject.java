@@ -151,6 +151,10 @@ public abstract class GameObject implements GameItem { // TODO
 		this.dead();
 		return true; 
 	}
+	
+	public boolean receiveInteraction(CoinBlock obj) {
+		return false;
+	}
 
 	// Not mandatory but recommended
 	@Override
@@ -158,6 +162,11 @@ public abstract class GameObject implements GameItem { // TODO
 		return (this.pos.toString() + " " + this.name);} 
 	
 	public void reverseDirection() {
+	}
+
+	public boolean receiveInteraction(Plant obj) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 }
 
