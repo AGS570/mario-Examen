@@ -270,18 +270,7 @@ public class Mario extends MovingObject{
 		  this.game.doInteractionsFrom(this); 
 	}
 	
-	/*private boolean doActions() {
-		boolean moved = false; 
-		for(int i = 0; i < this.actionList.getSize(); i++) {
-			  this.direction = this.actionList.getAction(i);
-			  if(this.direction == Action.DOWN) {
-				  if(downAction()) moved = true; 
-			  }
-			  else if(moveMario()) moved = true;
-		}
-		this.actionList.deleteList();
-		return moved; 
-	}*/
+
 	
 	private void downAction() {
 		this.isFalling = true; 
@@ -337,7 +326,9 @@ public class Mario extends MovingObject{
 	
 
 
-
+	public void teleport(Position p) {
+		this.pos = p;
+	}
 
 	public void throwGrenade() {
 		this.game.throwGrenade(this.pos,this.direction);

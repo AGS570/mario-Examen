@@ -12,6 +12,7 @@ import tp1.exceptions.GameModelException;
 import tp1.exceptions.GameParseException;
 import tp1.exceptions.ObjectParseException;
 import tp1.exceptions.OffBoardException;
+import tp1.exceptions.PositionParseException;
 import tp1.logic.Game;
 import tp1.logic.gameobjects.Land; 
 import tp1.logic.gameobjects.Mario;
@@ -161,9 +162,13 @@ public class Game implements GameModel, GameStatus, GameWorld{
 		} catch (ObjectParseException ope) {
 			throw ope; 
 		}
-		 
-		
-		
+		 	
+	}
+	
+	//-------------------Teleport
+	@Override
+	public void teleport(Position Po) {
+			this.mario.teleport(Po);	
 	}
 	//-----------------------------SAVE
 	@Override
@@ -281,7 +286,6 @@ public class Game implements GameModel, GameStatus, GameWorld{
 		this.gameRunning = true; 
 		this.nLevel = 0;
 		this.remainingTime = 100;
-		this.lives = 3; 
 		this.points = 0; 
 		
 		// 1. Mapa
