@@ -14,25 +14,30 @@ import tp1.view.Messages;
 public abstract class MovingObject extends GameObject{
 	protected Action direction; 
 	protected boolean isFalling; 
+	protected boolean j;
 
 	
 	protected MovingObject(GameWorld game, Position pos) {
 		super(game, pos); 
+		j = false;
 	}
 	
 	protected MovingObject(GameWorld game, Position pos, String name, String shortcut) {
 	    super(game, pos, name, shortcut);
+	    j = false;
 	}
 
 	protected MovingObject(MovingObject original, GameWorld game) {
 		super(original, game);
 		this.direction = original.direction;
 		this.isFalling = original.isFalling;
+		j = false;
 	}
 	
 	
 	public MovingObject() {
 		super(); 
+		j = false;
 	}
 	
 	public MovingObject(String name, String shortcut) {
@@ -71,6 +76,9 @@ public abstract class MovingObject extends GameObject{
 	}
 	
 	public void Movement() {
+		if(j) this.move(Action.UP);
+		else {
+			
 		if(this.game.isSolid(this.pos.getBelowPosition())) {
 			this.isFalling = false; 
 			Position newPos = this.pos.newRelativePosition(this.direction); 
@@ -89,6 +97,8 @@ public abstract class MovingObject extends GameObject{
 			this.move(Action.DOWN); 
 			if(!this.pos.isOnBoard()) this.dead(); 
 		}
+		}
+		j = false;
 		this.game.doInteractionsFrom(this);
 			
 	}
@@ -110,5 +120,9 @@ public abstract class MovingObject extends GameObject{
 	@Override
 	public void reverseDirection() {
 		this.direction = this.direction.reverse();
+	}
+	@Override 
+	public void jump() {
+		j = true;
 	}
 }

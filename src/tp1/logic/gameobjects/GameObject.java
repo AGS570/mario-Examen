@@ -151,6 +151,14 @@ public abstract class GameObject implements GameItem { // TODO
 		this.dead();
 		return true; 
 	}
+	public boolean receiveInteraction(Lakitu obj) {
+		return false;
+	}
+	
+	public boolean receiveInteraction(Pipe obj,Position destPos) {
+		// TODO Auto-generated method stub
+		return false;
+	}
 
 	// Not mandatory but recommended
 	@Override
@@ -159,6 +167,7 @@ public abstract class GameObject implements GameItem { // TODO
 	
 	public void reverseDirection() {
 	}
+	public void jump() {}
 }
 
 

@@ -113,6 +113,11 @@ public class GameObjectContainer {
 	}
 	
 	
-	
+	public void jump() {
+		for(GameObject obj : gameObjects) {
+			obj.jump();
+		}
+
+	}
 	
 	}

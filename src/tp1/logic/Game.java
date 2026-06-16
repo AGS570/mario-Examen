@@ -422,4 +422,13 @@ public class Game implements GameModel, GameStatus, GameWorld{
 	public void throwGrenade() {
 		this.mario.throwGrenade();
 	}
+	@Override 
+	public void jump() {
+		this.gameObjects.jump();
+	}
+	
+	@Override
+	public void throwGoomba(Position Pos) {
+		this.gameObjects.add(new Goomba(this, Pos));
+	}
 }

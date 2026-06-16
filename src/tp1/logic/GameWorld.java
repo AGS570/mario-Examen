@@ -17,4 +17,5 @@ public interface GameWorld {
 	public void newMario(Mario mario); 
 	public void openBox(Position pos); 
 	public void throwGrenade(Position pos, Action dir);
+	public void throwGoomba(Position pos);
 }
