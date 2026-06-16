@@ -21,6 +21,7 @@ import tp1.logic.gameobjects.Goomba;
 import tp1.logic.gameobjects.Grenade;
 import tp1.logic.gameobjects.Box;
 import tp1.logic.gameobjects.ExitDoor;
+import tp1.logic.gameobjects.FireBall;
 import tp1.logic.gameobjects.GameItem;
 import tp1.logic.gameobjects.GameObject;
 import tp1.logic.gameobjects.GameObjectFactory;
@@ -422,4 +423,13 @@ public class Game implements GameModel, GameStatus, GameWorld{
 	public void throwGrenade() {
 		this.mario.throwGrenade();
 	}
+	
+	@Override 
+	public void throwFire(Position pos, Action dir) {
+		this.gameObjects.add(new FireBall(this,pos,dir));
+	}
+
+	
+	
+	
 }

@@ -191,6 +191,41 @@ public class Mario extends MovingObject{
 		return false; 
 	}
 	
+	public  boolean receiveInteraction(Fish obj) {
+		if(obj != null) {
+			if(!this.isFalling) {;
+				if(this.big) this.big = false;
+				else {
+					this.game.marioDied();
+				}
+				return true; 
+			}
+			
+			else {
+				return true; 
+			}
+		}
+		return false; 
+	}
+	
+	public  boolean receiveInteraction(FireBall obj) {
+		if(obj != null) {
+			if(!this.isFalling) {;
+				if(this.big) this.big = false;
+				else {
+					this.game.marioDied();
+				}
+				return true; 
+			}
+			
+			else {
+				return true; 
+			}
+		}
+		return false; 
+	}
+	
+	
 	@Override
 	public  boolean receiveInteraction(Mushroom obj) {
 		big = true; 

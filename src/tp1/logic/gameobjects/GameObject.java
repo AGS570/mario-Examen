@@ -151,7 +151,16 @@ public abstract class GameObject implements GameItem { // TODO
 		this.dead();
 		return true; 
 	}
+	public boolean receiveInteraction(Water obj) {
+		return false;
+	}
+	public boolean receiveInteraction(Fish obj) {
+		return false;
+	}
 
+	public boolean receiveInteraction(FireBall obj) {
+		return false;
+	}
 	// Not mandatory but recommended
 	@Override
 	public String toString() {

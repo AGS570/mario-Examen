@@ -17,4 +17,5 @@ public interface GameModel {
 	public void load(String fileName) throws GameLoadException; 
 	public void reverseDirections();
 	public void throwGrenade();
+	public void throwFire();
 }

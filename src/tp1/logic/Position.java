@@ -151,4 +151,8 @@ public class Position {
 		int col = this.col-1; 
 		return new Position(row,col); 
 	}
+	public Action aim(Position Other) {
+		if(Other.col < this.col) return Action.LEFT;
+		else return Action.RIGHT;
+	}
 }

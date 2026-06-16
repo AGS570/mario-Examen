@@ -21,7 +21,10 @@ public class GameObjectFactory {
 			new Land(),
 			new Mushroom(),
 			new Box(),
-			new Grenade()
+			new Grenade(),
+			new Water(),
+			new Fish(),
+			new FireBall()
 	);
 	
 	//--------------------Revisar
