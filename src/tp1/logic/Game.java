@@ -6,6 +6,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
+import java.util.Random;
 
 import tp1.exceptions.GameLoadException;
 import tp1.exceptions.GameModelException;
@@ -408,6 +409,15 @@ public class Game implements GameModel, GameStatus, GameWorld{
 	public void openBox(Position pos) {	
 		this.gameObjects.add(new Mushroom(this, pos));
 	}
+
+	@Override
+	public void openTBox(Position pos) {
+		Random r = new Random();
+		double p = r.nextDouble();
+		if(p > 0.5)
+			this.gameObjects.add(new Mushroom(this, pos));
+		else this.addPoints(BOX_POINTS);
+	}
 	
 	@Override
 	public void reverseDirections() {
@@ -421,5 +431,9 @@ public class Game implements GameModel, GameStatus, GameWorld{
 	@Override 
 	public void throwGrenade() {
 		this.mario.throwGrenade();
+	}
+	@Override
+	public void midas() {
+		this.gameObjects.midas();
 	}
 }

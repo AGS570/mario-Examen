@@ -20,6 +20,9 @@ public abstract class GameObject implements GameItem { // TODO
 	private final String name;
 	private final String shortcut;
 	
+	public boolean md;
+	public int mdTime;
+	
 	public GameObject(GameWorld game, Position pos, String name, String shortcut) {
 		this.isAlive = true;
 		this.pos = pos;
@@ -35,6 +38,7 @@ public abstract class GameObject implements GameItem { // TODO
 		this.isSolid = original.isSolid;
 		this.name = original.name;
 		this.shortcut = original.shortcut;
+		  md = false;
 	}
 	
 	protected GameObject(GameWorld game, Position pos) {
@@ -42,17 +46,21 @@ public abstract class GameObject implements GameItem { // TODO
 		this.pos = pos;
 		this.game = game;
 		this.name = null;
-		this.shortcut = null; 
+		this.shortcut = null;
+		  md = false;
 	}
 	
 	public GameObject(String name, String shortcut) {
 	    this.name = name;
 	    this.shortcut = shortcut;
+	    md = false;
 	}
 	
 	public GameObject() {
 		this.name = null;
 		this.shortcut = null; 
+		  md = false;;
+		
 	}
 	
 	protected Position getPos() {
@@ -159,6 +167,14 @@ public abstract class GameObject implements GameItem { // TODO
 	
 	public void reverseDirection() {
 	}
+	
+	public void midas() {
+		this.md = true;
+		this.mdTime = 3;
+	}
+	protected void checkMd() {
+		if(mdTime >0) mdTime --;
+		else md= false;}
 }
 
 

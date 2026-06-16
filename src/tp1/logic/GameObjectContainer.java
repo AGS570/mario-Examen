@@ -113,6 +113,10 @@ public class GameObjectContainer {
 	}
 	
 	
-	
+	public void midas() {
+		for(GameObject obj : gameObjects) {
+			obj.midas();
+		}
+	}
 	
 	}

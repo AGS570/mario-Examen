@@ -15,28 +15,32 @@ public abstract class MovingObject extends GameObject{
 	protected Action direction; 
 	protected boolean isFalling; 
 
-	
 	protected MovingObject(GameWorld game, Position pos) {
 		super(game, pos); 
+		
 	}
 	
 	protected MovingObject(GameWorld game, Position pos, String name, String shortcut) {
 	    super(game, pos, name, shortcut);
+	  
 	}
 
 	protected MovingObject(MovingObject original, GameWorld game) {
 		super(original, game);
 		this.direction = original.direction;
 		this.isFalling = original.isFalling;
+		md = false;
 	}
 	
 	
 	public MovingObject() {
 		super(); 
+		md = false;
 	}
 	
 	public MovingObject(String name, String shortcut) {
 		super(name, shortcut); 
+		md = false;
 	}
 	
 	@Override
@@ -111,4 +115,6 @@ public abstract class MovingObject extends GameObject{
 	public void reverseDirection() {
 		this.direction = this.direction.reverse();
 	}
+	
+
 }

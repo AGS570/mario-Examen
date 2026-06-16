@@ -9,15 +9,16 @@ import tp1.view.Messages;
 public class Box extends GameObject{
 	private static final String NAME = Messages.COMMAND_ADD_BOX_NAME;
 	private static final String SHORTCUT = Messages.COMMAND_ADD_BOX_SHORTCUT;
-	private boolean open; 
+	protected boolean open; 
 
+	
 	public Box(GameWorld game, Position pos) {
 		super(game, pos, NAME, SHORTCUT);
 		this.isSolid = true; 
 		this.open = false; 
 	}
 
-	private Box(Box original, GameWorld game) {
+	protected Box(Box original, GameWorld game) {
 		super(original, game);
 		this.open = original.open;
 	}
@@ -35,6 +36,11 @@ public class Box extends GameObject{
 		else this.open = true; 
 	}
 	
+	public Box(String name2, String shortcut2) {
+		// TODO Auto-generated constructor stub
+		super(name2,shortcut2);
+	}
+
 	@Override
 	public Box parse(String objWords[], GameWorld game) throws ObjectParseException, OffBoardException {
 		try {
@@ -92,7 +98,9 @@ public class Box extends GameObject{
 	@Override
 	public  boolean receiveInteraction(Mario obj) {
 		if(!this.open) {
-			this.game.addPoints(Game.BOX_POINTS);
+			int p = Game.GOOOMBA_POINTS;
+			if(md) p*=2;
+			this.game.addPoints(p);
 			this.game.openBox(this.pos.getAbovePosition());
 			this.open = true; 
 		}
@@ -117,6 +125,7 @@ public class Box extends GameObject{
 	@Override
 	public void update() {
 		if(!this.open) this.game.doInteractionsFrom(this);
+		checkMd();
 	}
 	@Override
 	public String toString() {

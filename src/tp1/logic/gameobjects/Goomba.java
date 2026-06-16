@@ -44,7 +44,9 @@ public class Goomba extends MovingObject{
 	@Override
 	public  boolean receiveInteraction(Mario obj) {
 			if (obj != null) {
-			this.game.addPoints(Game.GOOOMBA_POINTS);
+			int p = Game.GOOOMBA_POINTS;
+			if(md) p*=2;
+			this.game.addPoints(p);
 			this.dead();
 			return true; 
 			}
@@ -53,6 +55,7 @@ public class Goomba extends MovingObject{
 	
 	
 	public void update() {
+		checkMd();
 		if(this.isAlive()) this.Movement();
 	}
 
